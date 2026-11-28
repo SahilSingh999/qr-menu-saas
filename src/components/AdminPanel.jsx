@@ -7,8 +7,10 @@ import {
   IconShield, IconStore, IconUsers, IconUtensils, IconPrinter,
   IconClipboard, IconBarChart, IconTrending, IconBox, IconLock, IconKey,
   IconBell, IconBellOff, IconLogOut, IconClock, IconWallet, IconZap,
-  IconGrid, IconRefresh, IconXCircle, IconCheckCircle, IconAlert, IconMapPin
+  IconGrid, IconRefresh, IconXCircle, IconCheckCircle, IconAlert, IconMapPin,
+  IconReceipt, IconDownload
 } from './Icons';
+import VoiceAlertBanner from './VoiceAlertBanner';
 
 export default function AdminPanel({ mode = 'owner' }) {
   const {
@@ -316,19 +318,29 @@ export default function AdminPanel({ mode = 'owner' }) {
   const [deleteOrderConfirmId, setDeleteOrderConfirmId] = useState(null);
   const [rawItemToDelete, setRawItemToDelete] = useState(null);
   const [adminAlertMsg, setAdminAlertMsg] = useState('');
+  const [liveVoiceAlert, setLiveVoiceAlert] = useState(null);
 
   const showAdminAlert = (msg) => {
     setAdminAlertMsg(msg);
     setTimeout(() => setAdminAlertMsg(''), 3500);
   };
 
+  const triggerAdminVoiceBanner = (text, variant = 'amber') => {
+    setLiveVoiceAlert({ text, variant });
+    setTimeout(() => {
+      setLiveVoiceAlert(prev => (prev && prev.text === text ? null : prev));
+    }, 7000);
+  };
+
   const speakLowStockNotification = (itemName, remaining, unit) => {
-    if (!window.speechSynthesis) return;
+    const text = `Warning: ${itemName} is running low. Only ${remaining} ${unit || 'items'} left.`;
     const key = `low_stock_spoken_${itemName}_${remaining}`;
     if (sessionStorage.getItem(key)) return;
     sessionStorage.setItem(key, 'true');
-    
-    const utterance = new SpeechSynthesisUtterance(`Warning: ${itemName} is running low. Only ${remaining} ${unit || 'items'} left.`);
+
+    triggerAdminVoiceBanner(text, 'amber');
+    if (!window.speechSynthesis || soundAlerts.isMuted) return;
+    const utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = 1.0;
     utterance.pitch = 1.0;
     window.speechSynthesis.speak(utterance);
@@ -2290,6 +2302,15 @@ export default function AdminPanel({ mode = 'owner' }) {
         </div>
       )}
 
+      {/* Live Spoken Voice Alert Waveform Banner */}
+      {liveVoiceAlert && (
+        <VoiceAlertBanner
+          message={liveVoiceAlert.text}
+          variant={liveVoiceAlert.variant}
+          onDismiss={() => setLiveVoiceAlert(null)}
+        />
+      )}
+
       {/* Admin Toast Alert Banner */}
       {adminAlertMsg && (
         <div className="admin-alert-banner animated-slide-down">
@@ -2734,14 +2755,18 @@ export default function AdminPanel({ mode = 'owner' }) {
           <div className="sales-report-pane glass-card">
             <div className="sales-report-header">
               <div>
-                <h2>📊 Sales Report Export</h2>
+                <h2 className="section-icon-heading">
+                  <span className="section-icon-accent"><IconBarChart size={18} /></span>
+                  <span>Smart Revenue &amp; Business Summary</span>
+                </h2>
                 <p className="admin-sub">
-                  {selectedCafe ? `Showing data for ${selectedCafe.name}${selectedCafe.location ? ` · ${selectedCafe.location}` : ''}` : 'Select a cafe to view sales.'}
+                  {selectedCafe ? `Automated revenue & bills history for ${selectedCafe.name}${selectedCafe.location ? ` · ${selectedCafe.location}` : ''}` : 'Select a cafe to view sales.'}
                 </p>
               </div>
               {selectedCafe && (
-                <button className="btn-export-excel" onClick={exportSalesData} disabled={!orders.length}>
-                  ⬇ Download CSV
+                <button className="btn-primary btn-export-excel-v2" onClick={exportSalesData} disabled={!orders.length}>
+                  <IconDownload size={16} />
+                  <span>Download Excel (.csv)</span>
                 </button>
               )}
             </div>
@@ -2761,39 +2786,110 @@ export default function AdminPanel({ mode = 'owner' }) {
                   ))}
                 </div>
 
-                {/* Summary Cards */}
+                {/* Summary Cards + Live Orange Revenue Bar Chart */}
                 {(() => {
                   const filtered = getFilteredOrdersByPeriod(orders, salesPeriod);
                   const completed = filtered.filter(o => ['completed', 'bill_approved'].includes(o.status));
                   const revenue = completed.reduce((s, o) => s + parseFloat(o.total_price || 0), 0);
                   const avgOrder = completed.length ? (revenue / completed.length) : 0;
 
+                  // Build live revenue chart buckets for active period
+                  const now = new Date();
+                  let buckets = [];
+                  if (salesPeriod === 'weekly') {
+                    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                    for (let i = 6; i >= 0; i--) {
+                      const d = new Date(now);
+                      d.setDate(now.getDate() - i);
+                      const key = d.toISOString().slice(0, 10);
+                      const sum = completed
+                        .filter(o => new Date(o.created_at).toISOString().slice(0, 10) === key)
+                        .reduce((acc, o) => acc + parseFloat(o.total_price || 0), 0);
+                      buckets.push({ label: dayNames[d.getDay()], value: sum });
+                    }
+                  } else if (salesPeriod === 'monthly') {
+                    for (let w = 0; w < 4; w++) {
+                      const sum = completed
+                        .filter(o => {
+                          const dom = new Date(o.created_at).getDate();
+                          return w === 3 ? dom >= 22 : (dom >= w * 7 + 1 && dom <= (w + 1) * 7);
+                        })
+                        .reduce((acc, o) => acc + parseFloat(o.total_price || 0), 0);
+                      buckets.push({ label: `Week ${w + 1}`, value: sum });
+                    }
+                  } else {
+                    const mNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                    for (let m = 5; m >= 0; m--) {
+                      const d = new Date(now.getFullYear(), now.getMonth() - m, 1);
+                      const sum = completed
+                        .filter(o => {
+                          const od = new Date(o.created_at);
+                          return od.getFullYear() === d.getFullYear() && od.getMonth() === d.getMonth();
+                        })
+                        .reduce((acc, o) => acc + parseFloat(o.total_price || 0), 0);
+                      buckets.push({ label: mNames[d.getMonth()], value: sum });
+                    }
+                  }
+                  const maxBucketVal = Math.max(...buckets.map(b => b.value), 1);
+
                   return (
                     <>
+                      {/* Live Revenue Highlight + Bar Chart Panel (matches v2 design) */}
+                      <div className="smart-rev-hero">
+                        <div className="smart-rev-left">
+                          <span className="smart-rev-eyebrow">
+                            {salesPeriod === 'weekly' ? 'LAST 7 DAYS' : salesPeriod === 'monthly' ? 'THIS MONTH' : 'THIS YEAR'} VERIFIED REVENUE
+                          </span>
+                          <div className="smart-rev-amount">{formatPrice(revenue)}</div>
+                          <div className="smart-rev-badges">
+                            <span className="smart-rev-pill emerald">{completed.length} Settled Bills</span>
+                            <span className="smart-rev-pill neutral">Avg {formatPrice(avgOrder)} / bill</span>
+                          </div>
+                        </div>
+
+                        <div className="smart-rev-chart" aria-label="Revenue trend chart">
+                          {buckets.map((b, idx) => {
+                            const pct = b.value > 0 ? Math.max(12, Math.round((b.value / maxBucketVal) * 100)) : 8;
+                            const isPeak = b.value > 0 && b.value === maxBucketVal;
+                            return (
+                              <div className="smart-rev-col" key={`${b.label}-${idx}`} title={`${b.label}: ${formatPrice(b.value)}`}>
+                                <div className="smart-rev-track">
+                                  <div
+                                    className={`smart-rev-bar ${isPeak ? 'peak' : ''} ${b.value === 0 ? 'empty' : ''}`}
+                                    style={{ transform: `scaleY(${pct / 100})` }}
+                                  />
+                                </div>
+                                <span className="smart-rev-day">{b.label}</span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+
                       <div className="sales-summary-grid">
                         <div className="sales-stat-card">
-                          <span className="sales-stat-icon">🧾</span>
+                          <div className="kpi-icon-tile orange"><IconReceipt size={20} /></div>
                           <div>
                             <p className="sales-stat-label">Total Orders</p>
                             <p className="sales-stat-value">{filtered.length}</p>
                           </div>
                         </div>
                         <div className="sales-stat-card">
-                          <span className="sales-stat-icon">✅</span>
+                          <div className="kpi-icon-tile emerald"><IconCheckCircle size={20} /></div>
                           <div>
-                            <p className="sales-stat-label">Completed</p>
+                            <p className="sales-stat-label">Completed Bills</p>
                             <p className="sales-stat-value">{completed.length}</p>
                           </div>
                         </div>
                         <div className="sales-stat-card highlight">
-                          <span className="sales-stat-icon">💰</span>
+                          <div className="kpi-icon-tile orange"><IconWallet size={20} /></div>
                           <div>
                             <p className="sales-stat-label">Total Revenue</p>
                             <p className="sales-stat-value">{formatPrice(revenue)}</p>
                           </div>
                         </div>
                         <div className="sales-stat-card">
-                          <span className="sales-stat-icon">📈</span>
+                          <div className="kpi-icon-tile amber"><IconTrending size={20} /></div>
                           <div>
                             <p className="sales-stat-label">Avg. Order Value</p>
                             <p className="sales-stat-value">{formatPrice(avgOrder)}</p>
@@ -2801,12 +2897,16 @@ export default function AdminPanel({ mode = 'owner' }) {
                         </div>
                       </div>
 
-                      {/* Orders Preview Table */}
+                      {/* Bills History & Audit Records Table */}
                       <div className="sales-table-wrapper">
+                        <div className="bills-history-head">
+                          <h3>Bills History &amp; Audit Records</h3>
+                          <span>Every settled bill saved for tax, accounting &amp; one-click 4&quot; reprint</span>
+                        </div>
                         <table className="sales-table">
                           <thead>
                             <tr>
-                              <th>#</th>
+                              <th>Bill ID</th>
                               <th>Table</th>
                               <th>Items</th>
                               <th>Total</th>
@@ -2821,7 +2921,7 @@ export default function AdminPanel({ mode = 'owner' }) {
                             ) : (
                               filtered.slice(0, 20).map(o => (
                                 <tr key={o.id}>
-                                  <td className="order-id-cell">#{String(o.id).slice(-4)}</td>
+                                  <td className="order-id-cell">#BILL-{String(o.id).slice(-4)}</td>
                                   <td>Table {o.table_number ?? o.table ?? 'N/A'}</td>
                                   <td className="items-cell">{o.items}</td>
                                   <td className="total-cell">{formatPrice(o.total_price || 0)}</td>
@@ -2830,11 +2930,11 @@ export default function AdminPanel({ mode = 'owner' }) {
                                   <td>
                                     <button
                                       type="button"
-                                      className="btn-select"
+                                      className="bill-reprint-pill"
                                       onClick={() => setSelectedOrderForBill(o)}
-                                      style={{ padding: '4px 8px', fontSize: '0.75rem', margin: 0, background: '#3b82f6', color: 'white' }}
                                     >
-                                      🖨️ Bill
+                                      <IconPrinter size={14} />
+                                      <span>Bill</span>
                                     </button>
                                   </td>
                                 </tr>
@@ -2843,7 +2943,7 @@ export default function AdminPanel({ mode = 'owner' }) {
                           </tbody>
                         </table>
                         {filtered.length > 20 && (
-                          <p className="sales-table-footer">Showing 20 of {filtered.length} orders. Download CSV for full data.</p>
+                          <p className="sales-table-footer">Showing 20 of {filtered.length} orders. Download Excel (.csv) for full records.</p>
                         )}
                       </div>
                     </>
@@ -2852,7 +2952,7 @@ export default function AdminPanel({ mode = 'owner' }) {
               </>
             ) : (
               <div className="empty-state">
-                <p>⚠️ Please select a cafe from the Cafes tab to view sales data.</p>
+                <p>Please select a cafe from the Cafes tab to view sales data.</p>
               </div>
             )}
           </div>

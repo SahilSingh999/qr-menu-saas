@@ -6,6 +6,7 @@ import { soundAlerts } from '../utils/soundAlerts';
 import {
   IconFlame, IconBell, IconInbox, IconUtensils, IconReceipt, IconCheckCircle, IconAlert
 } from './Icons';
+import VoiceAlertBanner from './VoiceAlertBanner';
 import { getRunningTabs, formatTabConsolidatedItems } from '../utils/tableTabUtils';
 
 export default function WaiterDashboard() {
@@ -112,13 +113,21 @@ export default function WaiterDashboard() {
   const [pinCode, setPinCode] = useState('');
   const [pinError, setPinError] = useState('');
 
+  const [liveVoiceAlert, setLiveVoiceAlert] = useState(null);
+
   const showToast = (msg, type = 'info') => {
     setToast({ msg, type });
     setTimeout(() => setToast(null), 4500);
   };
 
-  // Text-to-Speech Voice Notification
-  const speakNotification = (text) => {
+  // Text-to-Speech Voice Notification + Live Waveform Banner
+  const speakNotification = (text, variant = 'emerald') => {
+    const inferredVariant = text.toLowerCase().includes('warning') || text.toLowerCase().includes('low') ? 'amber' : variant;
+    setLiveVoiceAlert({ text, variant: inferredVariant });
+    setTimeout(() => {
+      setLiveVoiceAlert(prev => (prev && prev.text === text ? null : prev));
+    }, 7000);
+
     if (isAudioMuted || !window.speechSynthesis) return;
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = 1.0;
@@ -850,6 +859,14 @@ export default function WaiterDashboard() {
           )}
         </div>
       </div>
+
+      {liveVoiceAlert && (
+        <VoiceAlertBanner
+          message={liveVoiceAlert.text}
+          variant={liveVoiceAlert.variant}
+          onDismiss={() => setLiveVoiceAlert(null)}
+        />
+      )}
 
       {error && (
         <div className="alert alert-error">
