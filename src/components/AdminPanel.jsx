@@ -11,6 +11,7 @@ import {
   IconReceipt, IconDownload
 } from './Icons';
 import VoiceAlertBanner from './VoiceAlertBanner';
+import CookingLoader from './CookingLoader';
 
 export default function AdminPanel({ mode = 'owner' }) {
   const {
@@ -113,7 +114,7 @@ export default function AdminPanel({ mode = 'owner' }) {
   const [cafeLogoUrl, setCafeLogoUrl] = useState('');
   const [logoFile, setLogoFile] = useState(null);
   const [logoPreview, setLogoPreview] = useState('');
-  const [cafeThemeColor, setCafeThemeColor] = useState('#00f2fe');
+  const [cafeThemeColor, setCafeThemeColor] = useState('#ff6b1a');
   const [cafeTableCount, setCafeTableCount] = useState(10);
   const [cafePhone, setCafePhone] = useState('');
   const [cafeFooterMsg, setCafeFooterMsg] = useState('');
@@ -319,6 +320,7 @@ export default function AdminPanel({ mode = 'owner' }) {
   const [rawItemToDelete, setRawItemToDelete] = useState(null);
   const [adminAlertMsg, setAdminAlertMsg] = useState('');
   const [liveVoiceAlert, setLiveVoiceAlert] = useState(null);
+  const [operationLoader, setOperationLoader] = useState(null);
 
   const showAdminAlert = (msg) => {
     setAdminAlertMsg(msg);
@@ -982,46 +984,55 @@ export default function AdminPanel({ mode = 'owner' }) {
     e.preventDefault();
     if (!cafeName.trim()) return;
 
-    let finalLogoUrl = 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=150&auto=format&fit=crop&q=60';
-    if (logoFile) {
-      finalLogoUrl = await uploadImage(logoFile, 'logos');
-    } else if (cafeLogoUrl.trim()) {
-      finalLogoUrl = cafeLogoUrl;
-    }
+    setOperationLoader({
+      title: 'Setting up your cafe branch...',
+      subtitle: 'Uploading branding, generating activation key, and syncing with database. Please wait.'
+    });
+    try {
+      let finalLogoUrl = 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=150&auto=format&fit=crop&q=60';
+      if (logoFile) {
+        finalLogoUrl = await uploadImage(logoFile, 'logos');
+      } else if (cafeLogoUrl.trim()) {
+        finalLogoUrl = cafeLogoUrl;
+      }
 
-    const newCafe = {
-      name: cafeName,
-      description: cafeDescription,
-      location: cafeLocation,
-      logo_url: finalLogoUrl,
-      theme_color: cafeThemeColor,
-      table_count: parseInt(cafeTableCount) || 10,
-      admin_password: cafeAdminPassword || 'admin123',
-      phone: cafePhone,
-      footer_message: cafeFooterMsg,
-      font_family: cafeFontFamily,
-      logo_placement: cafeLogoPlacement,
-      qr_domain: formatQrDomain(cafeQrDomain)
-    };
+      const newCafe = {
+        name: cafeName,
+        description: cafeDescription,
+        location: cafeLocation,
+        logo_url: finalLogoUrl,
+        theme_color: cafeThemeColor,
+        table_count: parseInt(cafeTableCount) || 10,
+        admin_password: cafeAdminPassword || 'admin123',
+        phone: cafePhone,
+        footer_message: cafeFooterMsg,
+        font_family: cafeFontFamily,
+        logo_placement: cafeLogoPlacement,
+        qr_domain: formatQrDomain(cafeQrDomain)
+      };
 
-    const created = await createCafe(newCafe);
-    if (created) {
-      setCafes(prev => [...prev, created]);
-      setSelectedCafe(created);
-      setCafeName('');
-      setCafeDescription('');
-      setCafeLocation('');
-      setCafeLogoUrl('');
-      setLogoFile(null);
-      setLogoPreview('');
-      setCafeThemeColor('#00f2fe');
-      setCafeTableCount(10);
-      setCafeAdminPassword('');
-      setCafePhone('');
-      setCafeFooterMsg('');
-      setCafeFontFamily('Outfit');
-      setCafeLogoPlacement('left_header');
-      setCafeQrDomain(typeof window !== 'undefined' ? window.location.origin : 'https://qr-menu-saas-dun.vercel.app');
+      const created = await createCafe(newCafe);
+      if (created) {
+        setCafes(prev => [...prev, created]);
+        setSelectedCafe(created);
+        showAdminAlert(`Cafe "${created.name}" created and synced!`);
+        setCafeName('');
+        setCafeDescription('');
+        setCafeLocation('');
+        setCafeLogoUrl('');
+        setLogoFile(null);
+        setLogoPreview('');
+        setCafeThemeColor('#ff6b1a');
+        setCafeTableCount(10);
+        setCafeAdminPassword('');
+        setCafePhone('');
+        setCafeFooterMsg('');
+        setCafeFontFamily('Outfit');
+        setCafeLogoPlacement('left_header');
+        setCafeQrDomain(typeof window !== 'undefined' ? window.location.origin : 'https://qr-menu-saas-dun.vercel.app');
+      }
+    } finally {
+      setOperationLoader(null);
     }
   };
 
@@ -1122,46 +1133,54 @@ export default function AdminPanel({ mode = 'owner' }) {
     e.preventDefault();
     if (!itemName.trim() || !itemPrice.trim()) return;
 
-    let finalImageUrl = itemPreview; // Keep existing image URL if not replacing
-    if (itemFile) {
-      finalImageUrl = await uploadImage(itemFile, 'menu_items');
-    }
+    setOperationLoader({
+      title: editingMenuItem ? 'Updating menu item...' : 'Adding dish to live menu...',
+      subtitle: 'Uploading photo and syncing your digital QR menu. Please wait.'
+    });
+    try {
+      let finalImageUrl = itemPreview; // Keep existing image URL if not replacing
+      if (itemFile) {
+        finalImageUrl = await uploadImage(itemFile, 'menu_items');
+      }
 
-    const itemPayload = {
-      cafe_id: (menuTargetCafe || selectedCafe).id,
-      name: itemName,
-      category: itemCategory,
-      price: parseFloat(itemPrice),
-      description: itemDescription,
-      is_available: itemAvailable,
-      is_veg: itemIsVeg,
-      portion_options: portionsList,
-      image_url: finalImageUrl,
-      stock: itemStock.trim() !== '' ? parseInt(itemStock) : null,
-      low_stock_threshold: itemLowStockThreshold.trim() !== '' ? parseInt(itemLowStockThreshold) : null,
-      stock_unit: itemStockUnit || 'pcs',
-      recipe: recipeList
-    };
+      const itemPayload = {
+        cafe_id: (menuTargetCafe || selectedCafe).id,
+        name: itemName,
+        category: itemCategory,
+        price: parseFloat(itemPrice),
+        description: itemDescription,
+        is_available: itemAvailable,
+        is_veg: itemIsVeg,
+        portion_options: portionsList,
+        image_url: finalImageUrl,
+        stock: itemStock.trim() !== '' ? parseInt(itemStock) : null,
+        low_stock_threshold: itemLowStockThreshold.trim() !== '' ? parseInt(itemLowStockThreshold) : null,
+        stock_unit: itemStockUnit || 'pcs',
+        recipe: recipeList
+      };
 
-    if (editingMenuItem) {
-      const updated = await updateMenuItem(editingMenuItem.id, itemPayload);
-      if (updated) {
-        setMenuItems(prev => prev.map(m => m.id === editingMenuItem.id ? updated : m));
-        showAdminAlert('🎉 Menu item updated successfully!');
-        resetMenuItemForm();
+      if (editingMenuItem) {
+        const updated = await updateMenuItem(editingMenuItem.id, itemPayload);
+        if (updated) {
+          setMenuItems(prev => prev.map(m => m.id === editingMenuItem.id ? updated : m));
+          showAdminAlert('Menu item updated successfully!');
+          resetMenuItemForm();
+        } else {
+          // Fallback for mock/local states
+          setMenuItems(prev => prev.map(m => m.id === editingMenuItem.id ? { ...m, ...itemPayload, id: editingMenuItem.id } : m));
+          showAdminAlert('Menu item updated!');
+          resetMenuItemForm();
+        }
       } else {
-        // Fallback for mock/local states
-        setMenuItems(prev => prev.map(m => m.id === editingMenuItem.id ? { ...m, ...itemPayload, id: editingMenuItem.id } : m));
-        showAdminAlert('🎉 Menu item updated!');
-        resetMenuItemForm();
+        const created = await createMenuItem(itemPayload);
+        if (created) {
+          setMenuItems(prev => [...prev, created]);
+          showAdminAlert('Menu item added to live QR menu!');
+          resetMenuItemForm();
+        }
       }
-    } else {
-      const created = await createMenuItem(itemPayload);
-      if (created) {
-        setMenuItems(prev => [...prev, created]);
-        showAdminAlert('🎉 Menu item created successfully!');
-        resetMenuItemForm();
-      }
+    } finally {
+      setOperationLoader(null);
     }
   };
 
@@ -2300,6 +2319,14 @@ export default function AdminPanel({ mode = 'owner' }) {
             Exit Workspace
           </button>
         </div>
+      )}
+
+      {/* Live Cooking SVG Operation Modal */}
+      {operationLoader && (
+        <CookingLoader
+          title={operationLoader.title}
+          subtitle={operationLoader.subtitle}
+        />
       )}
 
       {/* Live Spoken Voice Alert Waveform Banner */}

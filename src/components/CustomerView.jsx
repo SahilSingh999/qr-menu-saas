@@ -4,6 +4,7 @@ import { useSupabase } from '../context/SupabaseContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { getRunningTabs, formatTabConsolidatedItems } from '../utils/tableTabUtils';
 import { sanitizeInput } from '../utils/security';
+import CookingLoader from './CookingLoader';
 
 // Cross-Platform Haptic & Tactile Click Generator (iOS 18 + iPhone 13 + Android)
 let audioCtxSingleton = null;
@@ -1198,8 +1199,8 @@ export default function CustomerView() {
         document.documentElement.style.setProperty('--customer-accent-rgb', `${r}, ${g}, ${b}`);
       }
     } else {
-      document.documentElement.style.setProperty('--customer-accent', '#00f2fe');
-      document.documentElement.style.setProperty('--customer-accent-rgb', '0, 242, 254');
+      document.documentElement.style.setProperty('--customer-accent', '#ff6b1a');
+      document.documentElement.style.setProperty('--customer-accent-rgb', '255, 107, 26');
     }
   }, [cafe]);
 
@@ -1826,10 +1827,12 @@ export default function CustomerView() {
 
   if (loading && !cafe) {
     return (
-      <div className="customer-loading">
-        <div className="spinner"></div>
-        <p>Loading digital menu...</p>
-      </div>
+      <CookingLoader
+        fullscreen
+        theme={customerTheme}
+        title="Warming up the menu..."
+        subtitle="Fetching fresh dishes for your table"
+      />
     );
   }
 
@@ -1842,7 +1845,7 @@ export default function CustomerView() {
       className={`customer-container ${cart.length > 0 ? 'has-cart' : ''}`}
       data-cv-theme={customerTheme}
       style={{
-        '--customer-accent': cafe?.theme_color || '#00f2fe',
+        '--customer-accent': cafe?.theme_color || '#ff6b1a',
         '--customer-font-family': cafe?.font_family || 'Outfit'
       }}
     >

@@ -4,12 +4,15 @@ import { createClient } from '@supabase/supabase-js';
 
 const SupabaseContext = createContext(null);
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const LIVE_SUPABASE_URL = 'https://wysnahjsoayvsizyaprd.supabase.co';
+const LIVE_SUPABASE_ANON_KEY = 'sb_publishable_H5PIMpkg8mdDJuuArPWlgw_h9s_V6Ip';
 
-if (!supabaseUrl || !supabaseAnonKey) {
-  console.error("Supabase URL and Anon Key are required! Please check your .env file.");
-}
+const rawEnvUrl = (import.meta.env.VITE_SUPABASE_URL || '').trim().replace(/\/rest\/v1\/?$/, '');
+const rawEnvKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
+const isStaleOrMissingProject = !rawEnvUrl || rawEnvUrl.includes('rdptxstcjdiphfgbcqkl');
+
+const supabaseUrl = isStaleOrMissingProject ? LIVE_SUPABASE_URL : rawEnvUrl;
+const supabaseAnonKey = isStaleOrMissingProject ? LIVE_SUPABASE_ANON_KEY : (rawEnvKey || LIVE_SUPABASE_ANON_KEY);
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
