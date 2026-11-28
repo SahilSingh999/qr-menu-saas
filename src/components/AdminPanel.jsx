@@ -1582,15 +1582,6 @@ export default function AdminPanel({ mode = 'owner' }) {
                 </div>
               </div>
             </div>
-
-            <div className="auth-quick-links">
-              <a href="/table/1?cafe=1" className="auth-quick-pill primary">
-                Preview Live Customer Menu →
-              </a>
-              <a href="/waiter" className="auth-quick-pill">
-                Open Waiter Dashboard
-              </a>
-            </div>
           </section>
 
           {/* Right: Apple-Glass Sign-In / Activation Card */}
@@ -1975,50 +1966,24 @@ export default function AdminPanel({ mode = 'owner' }) {
             <>
               {/* Tab Selector — only shown when NEITHER mode forces a single view */}
               {!isCafeLocked && mode === 'owner' && (
-                // /admin route: show ONLY the Cafe Owner tab (no Super Admin tab exposed)
-                <div style={{ marginBottom: '20px', borderBottom: '1px solid var(--glass-border)', paddingBottom: '12px' }}>
-                  <div style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px',
-                    fontSize: '0.88rem',
-                    fontWeight: 700,
-                    color: 'var(--accent-cyan)'
-                  }}>
-                    <IconStore size={17} />
-                    <span>Cafe Owner Access</span>
-                  </div>
+                <div className="auth-card-head">
+                  <span className="auth-card-head-icon"><IconLock size={20} /></span>
+                  <h2>Cafe Owner Access</h2>
                 </div>
               )}
               {!isCafeLocked && mode === 'superadmin' && (
-                // /superadmin route: show ONLY the Super Admin label (no Cafe Owner tab)
-                <div style={{ marginBottom: '20px', borderBottom: '1px solid var(--glass-border)', paddingBottom: '12px' }}>
-                  <div style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px',
-                    fontSize: '0.88rem',
-                    fontWeight: 700,
-                    color: 'var(--accent-cyan)'
-                  }}>
-                    <IconShield size={17} />
-                    <span>SaaS Super Admin Console</span>
-                  </div>
+                <div className="auth-card-head">
+                  <span className="auth-card-head-icon"><IconShield size={20} /></span>
+                  <h2>SaaS Super Admin</h2>
                 </div>
               )}
 
               {loginTab === 'super' && !isCafeLocked ? (
                 <>
-                  <h2 style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginBottom: '8px' }}>
-                    <IconShield size={20} />
-                    <span>SaaS Super Admin</span>
-                  </h2>
-                  <p style={{ textAlign: 'center', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '24px', lineHeight: '1.4' }}>
+                  <p className="auth-card-sub">
                     Enter master username and password to provision branches, copy keys, and manage global settings.
                   </p>
-                  {adminAlertMsg && <div className="alert alert-error" style={{ marginBottom: '16px', padding: '10px 14px', borderRadius: '10px', fontSize: '0.85rem' }}>{adminAlertMsg}</div>}
+                  {adminAlertMsg && <div className="alert alert-error" style={{ marginBottom: '16px', padding: '10px 14px', borderRadius: '14px', fontSize: '0.85rem' }}>{adminAlertMsg}</div>}
                   
                   <div className="form-group" style={{ marginBottom: '16px' }}>
                     <label>Super Admin Username</label>
@@ -2044,16 +2009,18 @@ export default function AdminPanel({ mode = 'owner' }) {
                 </>
               ) : (
                 <>
-                  <h2 style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginBottom: '8px' }}>
-                    <IconLock size={20} />
-                    <span>Cafe Owner Access</span>
-                  </h2>
-                  <p style={{ textAlign: 'center', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '24px', lineHeight: '1.4' }}>
+                  {isCafeLocked && (
+                    <div className="auth-card-head">
+                      <span className="auth-card-head-icon"><IconLock size={20} /></span>
+                      <h2>Cafe Owner Access</h2>
+                    </div>
+                  )}
+                  <p className="auth-card-sub">
                     {isCafeLocked && selectedCafe
                       ? `Enter the admin password for ${selectedCafe.name} to manage catalog and orders.`
                       : 'Enter your Admin Username and Password to manage catalog and orders.'}
                   </p>
-                  {adminAlertMsg && <div className="alert alert-error" style={{ marginBottom: '16px', padding: '10px 14px', borderRadius: '10px', fontSize: '0.85rem' }}>{adminAlertMsg}</div>}
+                  {adminAlertMsg && <div className="alert alert-error" style={{ marginBottom: '16px', padding: '10px 14px', borderRadius: '14px', fontSize: '0.85rem' }}>{adminAlertMsg}</div>}
                   
                   {isCafeLocked && selectedCafe ? (
                     <div className="form-group" style={{ marginBottom: '16px' }}>

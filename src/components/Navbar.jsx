@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useSupabase } from '../context/SupabaseContext';
 import { useTheme } from '../context/ThemeContext';
-import { IconQr, IconKey, IconUtensils, IconPhone, IconSun, IconMoon } from './Icons';
+import { BrandLogo, IconKey, IconUtensils, IconPhone, IconSun, IconMoon } from './Icons';
 
 export default function Navbar() {
   const { pathname } = useLocation();
@@ -51,8 +51,8 @@ export default function Navbar() {
     <nav className="debug-navbar">
       <div className="nav-inner">
         <div className="nav-logo">
-          <span className="nav-brand-mark" aria-hidden="true">
-            <IconQr size={20} />
+          <span className="nav-brand-logo-wrap">
+            <BrandLogo size={36} />
           </span>
           <div className="nav-brand-text">
             <strong>TableFlow QR</strong>
@@ -102,15 +102,19 @@ export default function Navbar() {
             </NavLink>
           </div>
 
-          {/* Theme Toggle Switch */}
-          <button 
-            className="theme-toggle-btn"
+          {/* Light / Dark Mode Sliding Switch */}
+          <button
+            type="button"
+            role="switch"
+            aria-checked={isDark}
+            className={`theme-switch ${isDark ? 'is-dark' : ''}`}
             onClick={toggleTheme}
-            aria-label="Toggle light/dark theme"
+            aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
-            <span className="toggle-icon">{isDark ? <IconMoon size={16} /> : <IconSun size={16} />}</span>
-            <span className="toggle-label">{isDark ? 'Dark' : 'Light'}</span>
+            <span className="theme-switch-icon sun"><IconSun size={14} /></span>
+            <span className="theme-switch-icon moon"><IconMoon size={14} /></span>
+            <span className="theme-switch-thumb" />
           </button>
         </div>
       </div>

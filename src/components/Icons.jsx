@@ -9,6 +9,26 @@ const baseProps = {
   'aria-hidden': true,
 };
 
+export const BrandLogo = ({ size = 38 }) => (
+  <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="tfBrandGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#FF8533" />
+        <stop offset="100%" stopColor="#F0510A" />
+      </linearGradient>
+    </defs>
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#tfBrandGrad)" />
+    <rect x="14" y="14" width="13.5" height="13.5" rx="3.5" stroke="#FFFFFF" strokeWidth="3.2" />
+    <rect x="18.75" y="18.75" width="4" height="4" rx="1" fill="#FFFFFF" />
+    <rect x="36.5" y="14" width="13.5" height="13.5" rx="3.5" stroke="#FFFFFF" strokeWidth="3.2" />
+    <rect x="41.25" y="18.75" width="4" height="4" rx="1" fill="#FFFFFF" />
+    <rect x="14" y="36.5" width="13.5" height="13.5" rx="3.5" stroke="#FFFFFF" strokeWidth="3.2" />
+    <rect x="18.75" y="41.25" width="4" height="4" rx="1" fill="#FFFFFF" />
+    <path d="M36.5 38C36.5 37.17 37.17 36.5 38 36.5H48.5C49.33 36.5 50 37.17 50 38V40.5C50 45.75 45.75 50 40.5 50H38C37.17 50 36.5 49.33 36.5 48.5V38Z" fill="#FFFFFF" />
+    <circle cx="43.2" cy="43.2" r="2.7" fill="#F0510A" />
+  </svg>
+);
+
 export const IconQr = ({ size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" {...baseProps}>
     <rect x="3" y="3" width="7" height="7" rx="1.5" />

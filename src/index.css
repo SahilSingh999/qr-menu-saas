@@ -10098,3 +10098,329 @@ h2,
 .auth-portal-grid {
   max-width: 100%;
 }
+
+
+/* ============================================================================
+   FLOATING 24PX NAVBAR · 24PX/16PX RADIUS SYSTEM · THEME SWITCH
+   SINGLE CARD HEADER · FIRST-VISIT PRELOADER · WIREFRAME SKELETONS
+   ============================================================================ */
+
+/* 1. Kill ambient background blurs across Light & Dark modes */
+.blob,
+.blob-1,
+.blob-2 {
+  display: none !important;
+}
+
+/* 2. Top spacing (22px) + Floating 24px Navbar matched to content width */
+.app-container {
+  max-width: var(--page-max-width) !important;
+  margin: 0 auto !important;
+  padding: 22px var(--page-padding) 2.5rem !important;
+}
+
+.debug-navbar {
+  margin: 0 !important;
+  padding: 0 22px !important;
+  top: 16px !important;
+  border-radius: 24px !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: inset 0 1px 0 var(--glass-specular), var(--shadow-card) !important;
+}
+
+.debug-navbar .nav-inner {
+  height: 66px !important;
+}
+
+.nav-brand-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px -2px rgba(255, 107, 26, 0.35);
+}
+
+/* 3. Unified Concentric Radius System: 24px outer containers, 16px inner cards & fields */
+.glass-card,
+.glass-header,
+.auth-form-card,
+.modal-content {
+  border-radius: 24px !important;
+}
+
+.auth-step-card,
+.stat-card,
+.order-card,
+.cafe-card,
+.menu-item-card,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea,
+.btn-primary,
+.btn-select,
+.tab-btn,
+.filter-btn,
+.nav-link-item {
+  border-radius: 16px !important;
+}
+
+/* 4. Single Card Header above divider (colored icon + bold heading) */
+.auth-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.auth-card-head-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-orange);
+}
+
+.auth-card-head h2 {
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.auth-card-sub {
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin: 0 0 22px;
+  line-height: 1.5;
+}
+
+/* 5. Light / Dark Mode Sliding Pill Switch */
+.theme-switch {
+  position: relative;
+  width: 60px;
+  height: 32px;
+  padding: 0 7px;
+  border-radius: 999px !important;
+  border: 1px solid var(--glass-border);
+  background: var(--bg-tertiary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.theme-switch.is-dark {
+  background: #232631;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.theme-switch-icon {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  transition: color var(--duration-fast) ease, opacity var(--duration-fast) ease;
+}
+
+.theme-switch .sun {
+  color: #ffffff;
+}
+
+.theme-switch .moon {
+  color: var(--text-muted);
+}
+
+.theme-switch.is-dark .sun {
+  color: var(--text-muted);
+}
+
+.theme-switch.is-dark .moon {
+  color: #ffffff;
+}
+
+.theme-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-orange);
+  box-shadow: 0 2px 8px rgba(255, 107, 26, 0.4);
+  transform: translateX(0);
+  transition: transform 200ms var(--ease-out);
+  z-index: 1;
+}
+
+.theme-switch.is-dark .theme-switch-thumb {
+  transform: translateX(28px);
+}
+
+/* 6. First-Visit Centered Brand Preloader */
+.app-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  opacity: 1;
+  transition: opacity 240ms var(--ease-out);
+}
+
+.app-preloader.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-preloader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.app-preloader-logo {
+  border-radius: 18px;
+  box-shadow: 0 14px 36px -8px rgba(255, 107, 26, 0.42);
+  animation: preloaderPop 380ms var(--ease-out) both;
+}
+
+.app-preloader-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-heading);
+}
+
+.app-preloader-bar {
+  width: 128px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.app-preloader-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent-orange);
+  transform-origin: left;
+  animation: preloaderFill 580ms var(--ease-out) forwards;
+}
+
+@keyframes preloaderPop {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes preloaderFill {
+  from { transform: scaleX(0.08); }
+  to   { transform: scaleX(1); }
+}
+
+/* 7. Wireframe Skeleton Loaders */
+.skeleton-page {
+  padding: 28px 0 40px;
+}
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 420px);
+  gap: 40px;
+  align-items: start;
+}
+
+.skeleton-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skeleton-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.skel {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--glass-border);
+}
+
+.skel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  animation: skelShimmer 1.3s infinite ease-in-out;
+}
+
+[data-theme="dark"] .skel::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 100%
+  );
+}
+
+.skel-pill  { width: 220px; height: 28px; border-radius: 999px; }
+.skel-title { width: 92%; height: 38px; border-radius: 14px; }
+.skel-title.short { width: 68%; }
+.skel-text  { width: 80%; height: 48px; border-radius: 14px; }
+.skel-card  { height: 96px; border-radius: 16px; }
+.skel-panel { height: 430px; border-radius: 24px; }
+
+@keyframes skelShimmer {
+  100% { transform: translateX(100%); }
+}
+
+@media (max-width: 960px) {
+  .skeleton-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .app-container {
+    padding: 14px var(--page-padding) 2rem !important;
+  }
+  .debug-navbar {
+    padding: 0 14px !important;
+    border-radius: 20px !important;
+    top: 10px !important;
+  }
+  .skeleton-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skel::after,
+  .app-preloader-logo,
+  .app-preloader-fill {
+    animation: none !important;
+  }
+}
