@@ -16,12 +16,12 @@ export const ThemeProvider = ({ children }) => {
       root.setAttribute('data-theme', 'dark');
       root.style.colorScheme = 'dark';
       localStorage.setItem('qr_theme_mode', 'dark');
-      if (themeColorMeta) themeColorMeta.setAttribute('content', '#0c0f14');
+      if (themeColorMeta) themeColorMeta.setAttribute('content', '#111216');
     } else {
       root.removeAttribute('data-theme');
       root.style.colorScheme = 'light';
       localStorage.setItem('qr_theme_mode', 'light');
-      if (themeColorMeta) themeColorMeta.setAttribute('content', '#faf8f5');
+      if (themeColorMeta) themeColorMeta.setAttribute('content', '#f7f7f9');
     }
   }, [isDark]);
 

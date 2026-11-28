@@ -1505,49 +1505,76 @@ export default function AdminPanel({ mode = 'owner' }) {
     return (
       <div className="view-pane-container animated-fade-in no-print-workspace auth-portal-shell">
         <div className="auth-portal-grid">
-          {/* Left: Product Purpose & Workflow Overview */}
+          {/* Left: Product Purpose + 4 Custom Line-SVG Features */}
           <section className="auth-story-panel" aria-label="Platform overview">
             <span className="auth-eyebrow">
-              {mode === 'superadmin' ? 'Platform Control Center' : 'Multi-Tenant Cafe & Restaurant SaaS'}
+              {mode === 'superadmin' ? 'Super Admin Platform Console' : 'Multi-Tenant Cafe & Restaurant SaaS'}
             </span>
             <h1 className="auth-headline">
               {mode === 'superadmin'
                 ? 'Provision branches, issue activation keys, and monitor every cafe.'
-                : 'Contactless QR table ordering and live floor POS, in one place.'}
+                : 'Contactless QR table ordering and live floor POS, in one workspace.'}
             </h1>
             <p className="auth-subhead">
               {mode === 'superadmin'
-                ? 'Centralized multi-tenant console for onboarding cafe owners, managing subscriptions, and inspecting live branch workspaces.'
+                ? 'Centralized multi-tenant console for onboarding cafe owners, managing subscriptions, and inspecting live branch operations.'
                 : 'Guests scan a table QR to browse your branded menu and place rounds — while your kitchen, waiters, and billing desk stay synced in real time.'}
             </p>
 
+            {/* 4 Key Features with Custom Crisp Line SVGs */}
             <div className="auth-workflow-grid">
               <div className="auth-step-card">
-                <span className="auth-step-num">01</span>
+                <span className="auth-feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    <path d="M14 14h3v3h-3zM20 14v7M14 20h3" />
+                  </svg>
+                </span>
                 <div>
-                  <strong>Table QR Menu</strong>
-                  <p>Fast mobile menu with portions, veg/non-veg filters, and combined table bills.</p>
+                  <strong>Table QR Ordering</strong>
+                  <p>Instant mobile menu with dynamic cafe fonts, portions, and combined table bills.</p>
                 </div>
               </div>
+
               <div className="auth-step-card">
-                <span className="auth-step-num">02</span>
+                <span className="auth-feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="4" width="18" height="14" rx="2" />
+                    <path d="M8 21h8M12 18v3M7 9h4M7 13h10" />
+                  </svg>
+                </span>
                 <div>
                   <strong>Live Waiter Floor</strong>
-                  <p>Real-time kitchen tickets, table merging, and instant guest buzzer alerts.</p>
+                  <p>Real-time kitchen tickets, table merging, and instant guest assistance alerts.</p>
                 </div>
               </div>
+
               <div className="auth-step-card">
-                <span className="auth-step-num">03</span>
+                <span className="auth-feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M6 9V3h12v6" />
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                    <rect x="6" y="14" width="12" height="7" rx="1" />
+                  </svg>
+                </span>
                 <div>
-                  <strong>Branch Admin &amp; Billing</strong>
-                  <p>4-inch thermal receipt printing, menu ordering, branding, and Excel sales exports.</p>
+                  <strong>4&quot; Thermal Billing &amp; POS</strong>
+                  <p>One-click 4-inch thermal receipts, menu ordering, and Excel sales exports.</p>
                 </div>
               </div>
+
               <div className="auth-step-card">
-                <span className="auth-step-num">04</span>
+                <span className="auth-feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="M9 12l2 2 4-4" />
+                  </svg>
+                </span>
                 <div>
                   <strong>Multi-Cafe Isolation</strong>
-                  <p>Each branch runs with its own theme, QR sticker sheet, staff PINs, and orders.</p>
+                  <p>Provision branches with activation keys, isolated branding, and staff PINs.</p>
                 </div>
               </div>
             </div>
@@ -1562,7 +1589,7 @@ export default function AdminPanel({ mode = 'owner' }) {
             </div>
           </section>
 
-          {/* Right: Elevated Sign-In / Activation Card */}
+          {/* Right: Apple-Glass Sign-In / Activation Card */}
           <div className="form-card glass-card auth-form-card">
           {showForgotPassword ? (
             forgotPasswordCafe ? (
@@ -2149,6 +2176,132 @@ export default function AdminPanel({ mode = 'owner' }) {
           )}
           </div>
         </div>
+
+        {/* Real-UI Multi-Device Showcase: Desktop Admin Panel + Tablet Waiter Dashboard + Mobile Menu */}
+        <section className="device-showcase-section" aria-label="Live workspace preview across devices">
+          <div className="device-showcase-header">
+            <span className="auth-eyebrow">Unified Across Every Screen</span>
+            <h2>One live system for your desk, floor tablet, and guest phones</h2>
+          </div>
+
+          <div className="device-showcase-stage">
+            {/* Desktop Mockup — Admin Panel */}
+            <div className="device-frame device-desktop">
+              <div className="device-topbar">
+                <div className="device-dots">
+                  <span /><span /><span />
+                </div>
+                <span className="device-url">Admin Panel · Desktop POS</span>
+                <span className="device-live-badge">Live</span>
+              </div>
+              <div className="mock-admin-layout">
+                <aside className="mock-sidebar">
+                  <div className="mock-nav-item active">Dashboard</div>
+                  <div className="mock-nav-item">Menu Items</div>
+                  <div className="mock-nav-item">Live Orders</div>
+                  <div className="mock-nav-item">QR Stickers</div>
+                  <div className="mock-nav-item">Analytics</div>
+                </aside>
+                <div className="mock-admin-main">
+                  <div className="mock-kpi-row">
+                    <div className="mock-kpi">
+                      <span>Today Revenue</span>
+                      <strong>₹24,680</strong>
+                    </div>
+                    <div className="mock-kpi">
+                      <span>Active Tickets</span>
+                      <strong>14</strong>
+                    </div>
+                    <div className="mock-kpi accent">
+                      <span>Occupied Tables</span>
+                      <strong>8 / 10</strong>
+                    </div>
+                  </div>
+                  <div className="mock-ticket-list">
+                    <div className="mock-ticket-row">
+                      <span><strong>Table 4</strong> · 2x Cappuccino, 1x Margherita</span>
+                      <span className="mock-pill preparing">Preparing</span>
+                    </div>
+                    <div className="mock-ticket-row">
+                      <span><strong>Table 7</strong> · 3x Cold Coffee, 2x Crispy Fries</span>
+                      <span className="mock-pill ready">Bill Ready</span>
+                    </div>
+                    <div className="mock-ticket-row">
+                      <span><strong>Table 2</strong> · 1x Paneer Tikka, 2x Garlic Bread</span>
+                      <span className="mock-pill served">Served</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Tablet Mockup — Waiter Dashboard */}
+            <div className="device-frame device-tablet">
+              <div className="device-topbar">
+                <span className="device-url">Waiter Dashboard · Floor Tablet</span>
+                <span className="device-live-badge">Synced</span>
+              </div>
+              <div className="mock-waiter-body">
+                <div className="mock-waiter-card">
+                  <div className="mock-waiter-top">
+                    <strong>Table 4</strong>
+                    <span className="mock-pill preparing">Round #2</span>
+                  </div>
+                  <p>2x Cappuccino · 1x Margherita Pizza</p>
+                  <div className="mock-waiter-actions">
+                    <span className="mock-price">₹560</span>
+                    <span className="mock-cta-mini">Mark Served</span>
+                  </div>
+                </div>
+                <div className="mock-waiter-card">
+                  <div className="mock-waiter-top">
+                    <strong>Table 7 + 8</strong>
+                    <span className="mock-pill ready">Merged</span>
+                  </div>
+                  <p>Combined Tab · Bill Requested</p>
+                  <div className="mock-waiter-actions">
+                    <span className="mock-price">₹1,420</span>
+                    <span className="mock-cta-mini secondary">Print 4&quot; Bill</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Mobile Mockup — Customer QR Menu */}
+            <div className="device-frame device-mobile">
+              <div className="device-notch" />
+              <div className="mock-mobile-body">
+                <div className="mock-mobile-head">
+                  <strong>SS Cafe</strong>
+                  <span className="mock-pill ready">Table 1</span>
+                </div>
+                <div className="mock-mobile-cats">
+                  <span className="active">Coffee</span>
+                  <span>Pizza</span>
+                  <span>Snacks</span>
+                </div>
+                <div className="mock-mobile-item">
+                  <div>
+                    <strong>Cappuccino</strong>
+                    <span>₹140</span>
+                  </div>
+                  <span className="mock-add-btn">+ Add</span>
+                </div>
+                <div className="mock-mobile-item">
+                  <div>
+                    <strong>Cold Coffee</strong>
+                    <span>₹160</span>
+                  </div>
+                  <span className="mock-add-btn">+ Add</span>
+                </div>
+                <div className="mock-mobile-cart">
+                  <span>2 items · ₹300</span>
+                  <strong>Order →</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     );
   }
