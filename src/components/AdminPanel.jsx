@@ -5,7 +5,9 @@ import { verifySuperAdmin, verifyPassword, formatQrDomain, sanitizeInput, loginR
 import { soundAlerts } from '../utils/soundAlerts';
 import {
   IconShield, IconStore, IconUsers, IconUtensils, IconPrinter,
-  IconClipboard, IconBarChart, IconTrending, IconBox, IconLock, IconKey
+  IconClipboard, IconBarChart, IconTrending, IconBox, IconLock, IconKey,
+  IconBell, IconBellOff, IconLogOut, IconClock, IconWallet, IconZap,
+  IconGrid, IconRefresh, IconXCircle, IconCheckCircle, IconAlert, IconMapPin
 } from './Icons';
 
 export default function AdminPanel({ mode = 'owner' }) {
@@ -2187,42 +2189,25 @@ export default function AdminPanel({ mode = 'owner' }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <button
             type="button"
-            className="btn-select"
+            className={`header-action-pill ${isAudioMuted ? 'muted' : 'active'}`}
             onClick={() => {
               const muted = soundAlerts.toggleMute();
               setIsAudioMuted(muted);
-              showAdminAlert(muted ? '🔇 Audio alerts muted' : '🔊 Real-time audio alerts enabled!');
-            }}
-            style={{
-              background: isAudioMuted ? 'rgba(100, 116, 139, 0.15)' : 'rgba(8, 145, 178, 0.15)',
-              color: isAudioMuted ? 'var(--text-muted)' : 'var(--accent-cyan)',
-              border: `1px solid ${isAudioMuted ? 'rgba(100, 116, 139, 0.3)' : 'rgba(8, 145, 178, 0.4)'}`,
-              padding: '10px 16px',
-              borderRadius: '12px',
-              cursor: 'pointer',
-              fontWeight: 'bold',
-              fontSize: '0.85rem'
+              showAdminAlert(muted ? 'Audio alerts muted' : 'Real-time audio alerts enabled!');
             }}
             title="Toggle real-time order & waiter audio chimes"
           >
-            {isAudioMuted ? '🔇 Muted' : '🔔 Audio Alerts ON'}
+            {isAudioMuted ? <IconBellOff size={16} /> : <IconBell size={16} />}
+            <span>{isAudioMuted ? 'Muted' : 'Audio Alerts ON'}</span>
           </button>
           {(adminSession || isSuperAdminSession) && (
-            <button 
-              className="btn-select" 
-              onClick={handleAdminLogout} 
-              style={{ 
-                background: 'rgba(239, 68, 68, 0.1)', 
-                color: '#ef4444', 
-                border: '1px solid rgba(239, 68, 68, 0.3)',
-                padding: '10px 20px',
-                borderRadius: '12px',
-                cursor: 'pointer',
-                fontWeight: 'bold',
-                fontSize: '0.85rem'
-              }}
+            <button
+              type="button"
+              className="header-action-pill danger"
+              onClick={handleAdminLogout}
             >
-              {isSuperAdminSession ? '🛡️ Log Out SaaS' : '🚪 Log Out Cafe'}
+              <IconLogOut size={16} />
+              <span>{isSuperAdminSession ? 'Log Out SaaS' : 'Log Out Cafe'}</span>
             </button>
           )}
         </div>
@@ -2243,7 +2228,9 @@ export default function AdminPanel({ mode = 'owner' }) {
               <div className="cafe-chip-info">
                 <span className="cafe-chip-name-lg">{selectedCafe.name}</span>
                 {selectedCafe.location && (
-                  <span className="cafe-chip-location">📍 {selectedCafe.location}</span>
+                  <span className="cafe-chip-location" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    <IconMapPin size={13} /> {selectedCafe.location}
+                  </span>
                 )}
                 <span className="cafe-chip-meta">
                   {selectedCafe.table_count || '—'} Tables &nbsp;·&nbsp; {menuItems.length} Menu Items
@@ -2306,71 +2293,79 @@ export default function AdminPanel({ mode = 'owner' }) {
       {/* Admin Toast Alert Banner */}
       {adminAlertMsg && (
         <div className="admin-alert-banner animated-slide-down">
-          <span>⚠️ {adminAlertMsg}</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+            <IconAlert size={16} />
+            <span>{adminAlertMsg}</span>
+          </span>
           <button className="admin-alert-close" onClick={() => setAdminAlertMsg('')}>×</button>
         </div>
       )}
       {error && (
-        <div className="admin-alert-banner animated-slide-down" style={{ background: 'rgba(239, 68, 68, 0.95)' }}>
-          <span>❌ Database Error: {error}</span>
+        <div className="admin-alert-banner animated-slide-down">
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+            <IconXCircle size={16} />
+            <span>Database Error: {error}</span>
+          </span>
           <button className="admin-alert-close" onClick={() => setError(null)}>×</button>
         </div>
       )}
 
-      {/* Global Stat Row */}
-      <section className="stats-row">
-        {isSuperAdminSession && !selectedCafe ? (
-          <>
-            <div className="stat-card glass-card">
-              <div className="stat-icon icon-cafe">🏢</div>
-              <div className="stat-info">
-                <h3>Total Cafes</h3>
-                <p className="stat-number">{cafes.length}</p>
+      {/* Global Stat Row (hidden on SaaS Overview to avoid duplicating the 6-card overview grid) */}
+      {!(isSuperAdminSession && !selectedCafe && activeTab === 'saas_overview') && (
+        <section className="stats-row">
+          {isSuperAdminSession && !selectedCafe ? (
+            <>
+              <div className="stat-card glass-card">
+                <div className="kpi-icon-tile orange"><IconStore size={20} /></div>
+                <div className="stat-info">
+                  <h3>Total Cafes</h3>
+                  <p className="stat-number">{cafes.length}</p>
+                </div>
               </div>
-            </div>
-            <div className="stat-card glass-card">
-              <div className="stat-icon icon-menu" style={{ color: '#10b981', background: 'rgba(16, 185, 129, 0.1)' }}>✅</div>
-              <div className="stat-info">
-                <h3>Activated</h3>
-                <p className="stat-number">{cafes.filter(c => c.is_activated).length}</p>
+              <div className="stat-card glass-card">
+                <div className="kpi-icon-tile emerald"><IconCheckCircle size={20} /></div>
+                <div className="stat-info">
+                  <h3>Activated</h3>
+                  <p className="stat-number">{cafes.filter(c => c.is_activated).length}</p>
+                </div>
               </div>
-            </div>
-            <div className="stat-card glass-card">
-              <div className="stat-icon icon-orders" style={{ color: '#f59e0b', background: 'rgba(245, 158, 11, 0.1)' }}>⏳</div>
-              <div className="stat-info">
-                <h3>Pending Keys</h3>
-                <p className="stat-number">{cafes.filter(c => !c.is_activated).length}</p>
+              <div className="stat-card glass-card">
+                <div className="kpi-icon-tile amber"><IconClock size={20} /></div>
+                <div className="stat-info">
+                  <h3>Pending Keys</h3>
+                  <p className="stat-number">{cafes.filter(c => !c.is_activated).length}</p>
+                </div>
               </div>
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="stat-card glass-card">
-              <div className="stat-icon icon-cafe">🗂️</div>
-              <div className="stat-info">
-                <h3>Total Tables</h3>
-                <p className="stat-number">{selectedCafe?.table_count || 0}</p>
+            </>
+          ) : (
+            <>
+              <div className="stat-card glass-card">
+                <div className="kpi-icon-tile orange"><IconGrid size={20} /></div>
+                <div className="stat-info">
+                  <h3>Total Tables</h3>
+                  <p className="stat-number">{selectedCafe?.table_count || 0}</p>
+                </div>
               </div>
-            </div>
-            <div className="stat-card glass-card">
-              <div className="stat-icon icon-menu">🍔</div>
-              <div className="stat-info">
-                <h3>Menu Items</h3>
-                <p className="stat-number">{menuItems.length}</p>
+              <div className="stat-card glass-card">
+                <div className="kpi-icon-tile orange"><IconUtensils size={20} /></div>
+                <div className="stat-info">
+                  <h3>Menu Items</h3>
+                  <p className="stat-number">{menuItems.length}</p>
+                </div>
               </div>
-            </div>
-            <div className="stat-card glass-card">
-              <div className="stat-icon icon-orders">⚡</div>
-              <div className="stat-info">
-                <h3>Live Orders</h3>
-                <p className="stat-number">
-                  {orders.filter(o => o.status !== 'completed' && o.status !== 'cancelled' && o.status !== 'bill_approved').length}
-                </p>
+              <div className="stat-card glass-card">
+                <div className="kpi-icon-tile emerald"><IconZap size={20} /></div>
+                <div className="stat-info">
+                  <h3>Live Orders</h3>
+                  <p className="stat-number">
+                    {orders.filter(o => o.status !== 'completed' && o.status !== 'cancelled' && o.status !== 'bill_approved').length}
+                  </p>
+                </div>
               </div>
-            </div>
-          </>
-        )}
-      </section>
+            </>
+          )}
+        </section>
+      )}
 
       {/* Configuration & Management Area */}
       <div className="tabs-container">
@@ -2459,55 +2454,55 @@ export default function AdminPanel({ mode = 'owner' }) {
         {/* SAAS OVERVIEW TAB */}
         {activeTab === 'saas_overview' && isSuperAdminSession && (
           <div className="saas-overview-tab animated-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-            {/* Quick Cards Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
-              <div className="stat-card glass-card" style={{ padding: '24px', display: 'flex', gap: '16px', alignItems: 'center' }}>
-                <div style={{ fontSize: '2.5rem', background: 'rgba(0, 242, 254, 0.1)', color: '#00f2fe', width: '60px', height: '60px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>🏢</div>
+            {/* Quick Cards Grid — Unified 44px Squircle Line-SVG Icons */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '18px' }}>
+              <div className="stat-card glass-card" style={{ padding: '22px', display: 'flex', gap: '16px', alignItems: 'center' }}>
+                <div className="kpi-icon-tile orange"><IconStore size={20} /></div>
                 <div>
-                  <h4 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Total Cafe Branches</h4>
-                  <p style={{ margin: '4px 0 0 0', fontSize: '1.8rem', fontWeight: 'bold' }}>{cafes.length}</p>
+                  <h4 style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>Total Cafe Branches</h4>
+                  <p style={{ margin: '4px 0 0 0', fontSize: '1.75rem', fontWeight: 700, color: 'var(--text-heading)', fontVariantNumeric: 'tabular-nums' }}>{cafes.length}</p>
                 </div>
               </div>
 
-              <div className="stat-card glass-card" style={{ padding: '24px', display: 'flex', gap: '16px', alignItems: 'center' }}>
-                <div style={{ fontSize: '2.5rem', background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', width: '60px', height: '60px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✅</div>
+              <div className="stat-card glass-card" style={{ padding: '22px', display: 'flex', gap: '16px', alignItems: 'center' }}>
+                <div className="kpi-icon-tile emerald"><IconCheckCircle size={20} /></div>
                 <div>
-                  <h4 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Activated Branches</h4>
-                  <p style={{ margin: '4px 0 0 0', fontSize: '1.8rem', fontWeight: 'bold' }}>{cafes.filter(c => c.is_activated).length}</p>
+                  <h4 style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>Activated Branches</h4>
+                  <p style={{ margin: '4px 0 0 0', fontSize: '1.75rem', fontWeight: 700, color: 'var(--text-heading)', fontVariantNumeric: 'tabular-nums' }}>{cafes.filter(c => c.is_activated).length}</p>
                 </div>
               </div>
 
-              <div className="stat-card glass-card" style={{ padding: '24px', display: 'flex', gap: '16px', alignItems: 'center' }}>
-                <div style={{ fontSize: '2.5rem', background: 'rgba(245, 158, 11, 0.1)', color: '#f59e0b', width: '60px', height: '60px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>⏳</div>
+              <div className="stat-card glass-card" style={{ padding: '22px', display: 'flex', gap: '16px', alignItems: 'center' }}>
+                <div className="kpi-icon-tile amber"><IconClock size={20} /></div>
                 <div>
-                  <h4 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Pending Keys</h4>
-                  <p style={{ margin: '4px 0 0 0', fontSize: '1.8rem', fontWeight: 'bold' }}>{cafes.filter(c => !c.is_activated).length}</p>
+                  <h4 style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>Pending Keys</h4>
+                  <p style={{ margin: '4px 0 0 0', fontSize: '1.75rem', fontWeight: 700, color: 'var(--text-heading)', fontVariantNumeric: 'tabular-nums' }}>{cafes.filter(c => !c.is_activated).length}</p>
                 </div>
               </div>
 
-              <div className="stat-card glass-card" style={{ padding: '24px', display: 'flex', gap: '16px', alignItems: 'center' }}>
-                <div style={{ fontSize: '2.5rem', background: 'rgba(124, 58, 237, 0.1)', color: '#7c3aed', width: '60px', height: '60px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>📦</div>
+              <div className="stat-card glass-card" style={{ padding: '22px', display: 'flex', gap: '16px', alignItems: 'center' }}>
+                <div className="kpi-icon-tile orange"><IconBox size={20} /></div>
                 <div>
-                  <h4 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Total Orders</h4>
-                  <p style={{ margin: '4px 0 0 0', fontSize: '1.8rem', fontWeight: 'bold' }}>{orders.length}</p>
+                  <h4 style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>Total Orders</h4>
+                  <p style={{ margin: '4px 0 0 0', fontSize: '1.75rem', fontWeight: 700, color: 'var(--text-heading)', fontVariantNumeric: 'tabular-nums' }}>{orders.length}</p>
                 </div>
               </div>
 
-              <div className="stat-card glass-card" style={{ padding: '24px', display: 'flex', gap: '16px', alignItems: 'center' }}>
-                <div style={{ fontSize: '2.5rem', background: 'rgba(239, 68, 68, 0.1)', color: '#ef4444', width: '60px', height: '60px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>🛎️</div>
+              <div className="stat-card glass-card" style={{ padding: '22px', display: 'flex', gap: '16px', alignItems: 'center' }}>
+                <div className="kpi-icon-tile orange"><IconBell size={20} /></div>
                 <div>
-                  <h4 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Live Requests</h4>
-                  <p style={{ margin: '4px 0 0 0', fontSize: '1.8rem', fontWeight: 'bold' }}>
+                  <h4 style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>Live Requests</h4>
+                  <p style={{ margin: '4px 0 0 0', fontSize: '1.75rem', fontWeight: 700, color: 'var(--text-heading)', fontVariantNumeric: 'tabular-nums' }}>
                     {orders.filter(o => o.status === 'assistance_needed' || o.status === 'bill_requested').length}
                   </p>
                 </div>
               </div>
 
-              <div className="stat-card glass-card" style={{ padding: '24px', display: 'flex', gap: '16px', alignItems: 'center' }}>
-                <div style={{ fontSize: '2.5rem', background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', width: '60px', height: '60px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>💰</div>
+              <div className="stat-card glass-card" style={{ padding: '22px', display: 'flex', gap: '16px', alignItems: 'center' }}>
+                <div className="kpi-icon-tile emerald"><IconWallet size={20} /></div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <h4 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Platform Revenue</h4>
-                  <p style={{ margin: '4px 0 0 0', fontSize: '1.05rem', fontWeight: 'bold', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: '#10b981' }}>
+                  <h4 style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>Platform Revenue</h4>
+                  <p style={{ margin: '4px 0 0 0', fontSize: '1.15rem', fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--accent-green)', fontVariantNumeric: 'tabular-nums' }}>
                     {getSaasWideRevenueByCurrency()}
                   </p>
                 </div>
@@ -2516,12 +2511,13 @@ export default function AdminPanel({ mode = 'owner' }) {
 
             {/* Pending Key Table */}
             <div className="form-card glass-card" style={{ width: '100%', maxWidth: 'none' }}>
-              <h2>🔑 Unused Activation Keys</h2>
+              <h2 className="section-icon-heading"><span className="section-icon-accent"><IconKey size={19} /></span><span>Unused Activation Keys</span></h2>
               <p className="admin-sub" style={{ marginBottom: '16px' }}>Provide these keys to cafe owners to let them activate their branch and setup credentials.</p>
               
               {cafes.filter(c => !c.is_activated).length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '30px', color: 'var(--text-muted)', border: '1px dashed rgba(255,255,255,0.08)', borderRadius: '12px' }}>
-                  🎉 No pending activations! All cafes are fully set up.
+                <div style={{ textAlign: 'center', padding: '28px', color: 'var(--text-muted)', border: '1px dashed var(--glass-border)', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                  <IconCheckCircle size={17} />
+                  <span>No pending activations — all cafes are fully set up.</span>
                 </div>
               ) : (
                 <div style={{ overflowX: 'auto' }}>
@@ -2569,12 +2565,13 @@ export default function AdminPanel({ mode = 'owner' }) {
 
             {/* SaaS Live Activity Feed */}
             <div className="form-card glass-card" style={{ width: '100%', maxWidth: 'none' }}>
-              <h2>🔄 Recent Platform Orders</h2>
+              <h2 className="section-icon-heading"><span className="section-icon-accent"><IconRefresh size={18} /></span><span>Recent Platform Orders</span></h2>
               <p className="admin-sub" style={{ marginBottom: '16px' }}>Real-time feed of the latest orders placed across all cafe branches on the platform.</p>
 
               {orders.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '30px', color: 'var(--text-muted)', border: '1px dashed rgba(255,255,255,0.08)', borderRadius: '12px' }}>
-                  ⏳ No orders placed yet on the platform.
+                <div style={{ textAlign: 'center', padding: '28px', color: 'var(--text-muted)', border: '1px dashed var(--glass-border)', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                  <IconClock size={17} />
+                  <span>No orders placed yet on the platform.</span>
                 </div>
               ) : (
                 <div style={{ overflowX: 'auto' }}>

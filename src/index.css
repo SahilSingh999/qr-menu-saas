@@ -10424,3 +10424,91 @@ textarea,
     animation: none !important;
   }
 }
+
+
+/* ============================================================================
+   UNIFIED INTERNAL ICON SYSTEM (44PX SQUIRCLE TILES + HEADER ACTION PILLS)
+   ============================================================================ */
+
+.kpi-icon-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+}
+
+.kpi-icon-tile.orange {
+  background: var(--accent-orange-soft);
+  color: var(--accent-orange);
+  border-color: rgba(255, 107, 26, 0.22);
+}
+
+.kpi-icon-tile.emerald {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border-color: var(--success-border);
+}
+
+.kpi-icon-tile.amber {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  border-color: var(--warning-border);
+}
+
+.header-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 16px !important;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--glass-border);
+  background: var(--bg-secondary);
+  color: var(--text-main);
+  transition: transform var(--duration-press) var(--ease-out),
+              background-color var(--duration-fast) ease,
+              border-color var(--duration-fast) ease;
+}
+
+.header-action-pill.active {
+  background: var(--accent-orange-soft);
+  color: var(--accent-orange);
+  border-color: rgba(255, 107, 26, 0.28);
+}
+
+.header-action-pill.muted {
+  background: var(--bg-tertiary);
+  color: var(--text-muted);
+}
+
+.header-action-pill.danger {
+  background: var(--error-bg);
+  color: var(--error-text);
+  border-color: var(--error-border);
+}
+
+.section-icon-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.section-icon-accent {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-orange-soft);
+  color: var(--accent-orange);
+  border: 1px solid rgba(255, 107, 26, 0.2);
+  flex-shrink: 0;
+}

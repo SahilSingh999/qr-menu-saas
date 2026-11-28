@@ -193,3 +193,74 @@ export const IconArrowLeft = ({ size = 16 }) => (
     <polyline points="12 19 5 12 12 5" />
   </svg>
 );
+
+export const IconBellOff = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...baseProps}>
+    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+    <path d="M18.63 13A17.89 17.89 0 0 1 18 8" />
+    <path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14" />
+    <path d="M18 8a6 6 0 0 0-9.33-5" />
+    <line x1="1" y1="1" x2="23" y2="23" />
+  </svg>
+);
+
+export const IconLogOut = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...baseProps}>
+    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+    <polyline points="16 17 21 12 16 7" />
+    <line x1="21" y1="12" x2="9" y2="12" />
+  </svg>
+);
+
+export const IconClock = ({ size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...baseProps}>
+    <circle cx="12" cy="12" r="9" />
+    <polyline points="12 7 12 12 15.5 14" />
+  </svg>
+);
+
+export const IconWallet = ({ size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...baseProps}>
+    <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+    <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+  </svg>
+);
+
+export const IconZap = ({ size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...baseProps}>
+    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+  </svg>
+);
+
+export const IconGrid = ({ size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...baseProps}>
+    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+  </svg>
+);
+
+export const IconRefresh = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...baseProps}>
+    <path d="M3 12a9 9 0 0 1 15.5-6.3L21 8" />
+    <path d="M21 3v5h-5" />
+    <path d="M21 12a9 9 0 0 1-15.5 6.3L3 16" />
+    <path d="M3 21v-5h5" />
+  </svg>
+);
+
+export const IconXCircle = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...baseProps}>
+    <circle cx="12" cy="12" r="9" />
+    <line x1="15" y1="9" x2="9" y2="15" />
+    <line x1="9" y1="9" x2="15" y2="15" />
+  </svg>
+);
+
+export const IconMapPin = ({ size = 14 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...baseProps}>
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+    <circle cx="12" cy="10" r="3" />
+  </svg>
+);
