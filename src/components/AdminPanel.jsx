@@ -1503,8 +1503,67 @@ export default function AdminPanel({ mode = 'owner' }) {
 
   if (!adminSession && !isSuperAdminSession) {
     return (
-      <div className="view-pane-container animated-fade-in no-print-workspace" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '80vh', padding: '20px' }}>
-        <div className="form-card glass-card" style={{ maxWidth: '400px', width: '100%', padding: '2.5rem 2rem', position: 'static' }}>
+      <div className="view-pane-container animated-fade-in no-print-workspace auth-portal-shell">
+        <div className="auth-portal-grid">
+          {/* Left: Product Purpose & Workflow Overview */}
+          <section className="auth-story-panel" aria-label="Platform overview">
+            <span className="auth-eyebrow">
+              {mode === 'superadmin' ? 'Platform Control Center' : 'Multi-Tenant Cafe & Restaurant SaaS'}
+            </span>
+            <h1 className="auth-headline">
+              {mode === 'superadmin'
+                ? 'Provision branches, issue activation keys, and monitor every cafe.'
+                : 'Contactless QR table ordering and live floor POS, in one place.'}
+            </h1>
+            <p className="auth-subhead">
+              {mode === 'superadmin'
+                ? 'Centralized multi-tenant console for onboarding cafe owners, managing subscriptions, and inspecting live branch workspaces.'
+                : 'Guests scan a table QR to browse your branded menu and place rounds — while your kitchen, waiters, and billing desk stay synced in real time.'}
+            </p>
+
+            <div className="auth-workflow-grid">
+              <div className="auth-step-card">
+                <span className="auth-step-num">01</span>
+                <div>
+                  <strong>Table QR Menu</strong>
+                  <p>Fast mobile menu with portions, veg/non-veg filters, and combined table bills.</p>
+                </div>
+              </div>
+              <div className="auth-step-card">
+                <span className="auth-step-num">02</span>
+                <div>
+                  <strong>Live Waiter Floor</strong>
+                  <p>Real-time kitchen tickets, table merging, and instant guest buzzer alerts.</p>
+                </div>
+              </div>
+              <div className="auth-step-card">
+                <span className="auth-step-num">03</span>
+                <div>
+                  <strong>Branch Admin &amp; Billing</strong>
+                  <p>4-inch thermal receipt printing, menu ordering, branding, and Excel sales exports.</p>
+                </div>
+              </div>
+              <div className="auth-step-card">
+                <span className="auth-step-num">04</span>
+                <div>
+                  <strong>Multi-Cafe Isolation</strong>
+                  <p>Each branch runs with its own theme, QR sticker sheet, staff PINs, and orders.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="auth-quick-links">
+              <a href="/table/1?cafe=1" className="auth-quick-pill primary">
+                Preview Live Customer Menu →
+              </a>
+              <a href="/waiter" className="auth-quick-pill">
+                Open Waiter Dashboard
+              </a>
+            </div>
+          </section>
+
+          {/* Right: Elevated Sign-In / Activation Card */}
+          <div className="form-card glass-card auth-form-card">
           {showForgotPassword ? (
             forgotPasswordCafe ? (
               // Step 2: Choose new username and password
@@ -2065,7 +2124,7 @@ export default function AdminPanel({ mode = 'owner' }) {
 
               {/* Activate branch link — only relevant for cafe owners, not super admin */}
               {mode === 'owner' && (
-                <div style={{ textAlign: 'center', borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '16px' }}>
+                <div style={{ textAlign: 'center', borderTop: '1px solid var(--glass-border)', paddingTop: '16px' }}>
                   <button
                     type="button"
                     onClick={() => {
@@ -2077,17 +2136,18 @@ export default function AdminPanel({ mode = 'owner' }) {
                       border: 'none',
                       color: 'var(--accent-cyan)',
                       cursor: 'pointer',
-                      fontSize: '0.85rem',
-                      fontWeight: 500,
+                      fontSize: '0.88rem',
+                      fontWeight: 600,
                       textDecoration: 'underline'
                     }}
                   >
-                    🔑 Activate Cafe Branch
+                    Activate Cafe Branch with Key
                   </button>
                 </div>
               )}
             </>
           )}
+          </div>
         </div>
       </div>
     );

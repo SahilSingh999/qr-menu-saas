@@ -50,8 +50,18 @@ export default function Navbar() {
     <nav className="debug-navbar">
       <div className="nav-inner">
         <div className="nav-logo">
-          <span className="logo-spark">✨</span>
-          <strong>QR SaaS Console</strong>
+          <span className="nav-brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <path d="M14 14h3v3h-3zM20 14v7M14 20h3" />
+            </svg>
+          </span>
+          <div className="nav-brand-text">
+            <strong>TableFlow QR</strong>
+            <span className="nav-brand-tag">Smart Cafe Ordering &amp; POS</span>
+          </div>
         </div>
 
         {/* Mobile hamburger button */}
