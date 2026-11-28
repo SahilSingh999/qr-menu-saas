@@ -11,12 +11,17 @@ export const ThemeProvider = ({ children }) => {
 
   useEffect(() => {
     const root = document.documentElement;
+    const themeColorMeta = document.getElementById('dynamic-theme-color');
     if (isDark) {
       root.setAttribute('data-theme', 'dark');
+      root.style.colorScheme = 'dark';
       localStorage.setItem('qr_theme_mode', 'dark');
+      if (themeColorMeta) themeColorMeta.setAttribute('content', '#0a0e1a');
     } else {
       root.removeAttribute('data-theme');
+      root.style.colorScheme = 'light';
       localStorage.setItem('qr_theme_mode', 'light');
+      if (themeColorMeta) themeColorMeta.setAttribute('content', '#f8fafc');
     }
   }, [isDark]);
 

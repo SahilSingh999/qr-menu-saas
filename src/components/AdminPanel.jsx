@@ -2818,7 +2818,7 @@ export default function AdminPanel({ mode = 'owner' }) {
                             fontWeight: 'bold',
                             fontSize: '0.85rem',
                             cursor: 'pointer',
-                            transition: 'all 0.2s'
+                            transition: 'background-color 160ms ease, color 160ms ease, transform 140ms var(--ease-out)'
                           }}
                         >
                           {range.label}
@@ -2938,10 +2938,10 @@ export default function AdminPanel({ mode = 'owner' }) {
                                     <div key={item.name} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', fontWeight: 600 }}>
                                         <span>#{idx + 1} {item.name}</span>
-                                        <span style={{ color: 'var(--accent-cyan)' }}>{item.count} sold</span>
+                                        <span style={{ color: 'var(--accent-cyan)', fontVariantNumeric: 'tabular-nums' }}>{item.count} sold</span>
                                       </div>
                                       <div style={{ width: '100%', height: '8px', background: 'rgba(255,255,255,0.08)', borderRadius: '4px', overflow: 'hidden' }}>
-                                        <div style={{ width: `${pct}%`, height: '100%', background: 'linear-gradient(90deg, #00f2fe, #4facfe)', borderRadius: '4px', transition: 'width 0.5s ease' }}></div>
+                                        <div style={{ width: '100%', height: '100%', background: 'linear-gradient(90deg, #00f2fe, #4facfe)', borderRadius: '4px', transformOrigin: 'left', transform: `scaleX(${pct / 100})`, transition: 'transform 320ms var(--ease-out)' }}></div>
                                       </div>
                                     </div>
                                   );
