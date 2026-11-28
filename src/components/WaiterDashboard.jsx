@@ -3,6 +3,9 @@ import { useSupabase } from '../context/SupabaseContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { PrintBillModal } from './AdminPanel';
 import { soundAlerts } from '../utils/soundAlerts';
+import {
+  IconFlame, IconBell, IconInbox, IconUtensils, IconReceipt, IconCheckCircle, IconAlert
+} from './Icons';
 import { getRunningTabs, formatTabConsolidatedItems } from '../utils/tableTabUtils';
 
 export default function WaiterDashboard() {
@@ -895,57 +898,66 @@ export default function WaiterDashboard() {
               className={`filter-btn ${statusFilter === 'active' ? 'active' : ''}`}
               onClick={() => setStatusFilter('active')}
             >
-              🔥 Active ({orders.filter(o => o.status !== 'completed' && o.status !== 'cancelled' && o.status !== 'bill_approved' && o.status !== 'assistance_needed' && o.status !== 'assistance_resolved').length})
+              <IconFlame size={15} />
+              <span>Active ({orders.filter(o => o.status !== 'completed' && o.status !== 'cancelled' && o.status !== 'bill_approved' && o.status !== 'assistance_needed' && o.status !== 'assistance_resolved').length})</span>
             </button>
             <button 
               className={`filter-btn ${statusFilter === 'assistance' ? 'active' : ''}`}
               onClick={() => setStatusFilter('assistance')}
               style={{ position: 'relative' }}
             >
-              🚨 Buzzers ({activeAssistance.length})
+              <IconBell size={15} />
+              <span>Buzzers ({activeAssistance.length})</span>
               {activeAssistance.length > 0 && <span className="buzzer-active-dot"></span>}
             </button>
             <button 
               className={`filter-btn ${statusFilter === 'pending' ? 'active' : ''}`}
               onClick={() => setStatusFilter('pending')}
             >
-              📥 Pending ({orders.filter(o => o.status === 'pending').length})
+              <IconInbox size={15} />
+              <span>Pending ({orders.filter(o => o.status === 'pending').length})</span>
             </button>
             <button 
               className={`filter-btn ${statusFilter === 'preparing' ? 'active' : ''}`}
               onClick={() => setStatusFilter('preparing')}
             >
-              👨‍🍳 Cooking ({orders.filter(o => o.status === 'preparing').length})
+              <IconUtensils size={15} />
+              <span>Cooking ({orders.filter(o => o.status === 'preparing').length})</span>
             </button>
             <button 
               className={`filter-btn ${statusFilter === 'ready' ? 'active' : ''}`}
               onClick={() => setStatusFilter('ready')}
             >
-              🛎️ Ready ({orders.filter(o => o.status === 'ready').length})
+              <IconBell size={15} />
+              <span>Ready ({orders.filter(o => o.status === 'ready').length})</span>
             </button>
             <button 
               className={`filter-btn ${statusFilter === 'bill_requested' ? 'active' : ''}`}
               onClick={() => setStatusFilter('bill_requested')}
             >
-              💵 Bills ({orders.filter(o => o.status === 'bill_requested').length})
+              <IconReceipt size={15} />
+              <span>Bills ({orders.filter(o => o.status === 'bill_requested').length})</span>
             </button>
             <button 
               className={`filter-btn ${statusFilter === 'bill_approved' ? 'active' : ''}`}
               onClick={() => setStatusFilter('bill_approved')}
             >
-              ✅ Approved ({orders.filter(o => o.status === 'bill_approved').length})
+              <IconCheckCircle size={15} />
+              <span>Approved ({orders.filter(o => o.status === 'bill_approved').length})</span>
             </button>
             <button 
               className={`filter-btn ${statusFilter === 'delayed' ? 'active' : ''}`}
               onClick={() => setStatusFilter('delayed')}
             >
-              ⚠️ Delays ({orders.filter(o => o.status === 'delayed').length})
+              <IconAlert size={15} />
+              <span>Delays ({orders.filter(o => o.status === 'delayed').length})</span>
             </button>
             <button 
               className={`filter-btn ${statusFilter === 'unavailable' ? 'active' : ''}`}
               onClick={() => setStatusFilter('unavailable')}
             >
-              ❌ Out of Stock ({orders.filter(o => o.status === 'unavailable').length})
+              <IconAlert size={15} />
+              <span>Out of Stock ({orders.filter(o => o.status === 'unavailable').length})</span>
             </button>
             <button 
               className={`filter-btn ${statusFilter === 'completed' ? 'active' : ''}`}

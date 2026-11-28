@@ -3,6 +3,10 @@ import { useSupabase } from '../context/SupabaseContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { verifySuperAdmin, verifyPassword, formatQrDomain, sanitizeInput, loginRateLimiter } from '../utils/security';
 import { soundAlerts } from '../utils/soundAlerts';
+import {
+  IconShield, IconStore, IconUsers, IconUtensils, IconPrinter,
+  IconClipboard, IconBarChart, IconTrending, IconBox, IconLock, IconKey
+} from './Icons';
 
 export default function AdminPanel({ mode = 'owner' }) {
   const {
@@ -1972,24 +1976,7 @@ export default function AdminPanel({ mode = 'owner' }) {
               {/* Tab Selector — only shown when NEITHER mode forces a single view */}
               {!isCafeLocked && mode === 'owner' && (
                 // /admin route: show ONLY the Cafe Owner tab (no Super Admin tab exposed)
-                <div style={{ marginBottom: '24px', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '12px' }}>
-                  <div style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px',
-                    fontSize: '0.88rem',
-                    fontWeight: 700,
-                    color: 'var(--accent-purple)'
-                  }}>
-                    <span>🏢</span>
-                    <span>Cafe Owner Access</span>
-                  </div>
-                </div>
-              )}
-              {!isCafeLocked && mode === 'superadmin' && (
-                // /superadmin route: show ONLY the Super Admin label (no Cafe Owner tab)
-                <div style={{ marginBottom: '24px', borderBottom: '1px solid rgba(0,242,254,0.15)', paddingBottom: '12px' }}>
+                <div style={{ marginBottom: '20px', borderBottom: '1px solid var(--glass-border)', paddingBottom: '12px' }}>
                   <div style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -1999,7 +1986,24 @@ export default function AdminPanel({ mode = 'owner' }) {
                     fontWeight: 700,
                     color: 'var(--accent-cyan)'
                   }}>
-                    <span>🛡️</span>
+                    <IconStore size={17} />
+                    <span>Cafe Owner Access</span>
+                  </div>
+                </div>
+              )}
+              {!isCafeLocked && mode === 'superadmin' && (
+                // /superadmin route: show ONLY the Super Admin label (no Cafe Owner tab)
+                <div style={{ marginBottom: '20px', borderBottom: '1px solid var(--glass-border)', paddingBottom: '12px' }}>
+                  <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    fontSize: '0.88rem',
+                    fontWeight: 700,
+                    color: 'var(--accent-cyan)'
+                  }}>
+                    <IconShield size={17} />
                     <span>SaaS Super Admin Console</span>
                   </div>
                 </div>
@@ -2007,11 +2011,14 @@ export default function AdminPanel({ mode = 'owner' }) {
 
               {loginTab === 'super' && !isCafeLocked ? (
                 <>
-                  <h2 style={{ textAlign: 'center', marginBottom: '8px' }}>🛡️ SaaS Super Admin</h2>
+                  <h2 style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginBottom: '8px' }}>
+                    <IconShield size={20} />
+                    <span>SaaS Super Admin</span>
+                  </h2>
                   <p style={{ textAlign: 'center', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '24px', lineHeight: '1.4' }}>
                     Enter master username and password to provision branches, copy keys, and manage global settings.
                   </p>
-                  {adminAlertMsg && <div className="alert alert-error" style={{ marginBottom: '16px', background: 'rgba(239, 68, 68, 0.1)', color: '#ef4444', padding: '10px 14px', borderRadius: '10px', fontSize: '0.85rem' }}>{adminAlertMsg}</div>}
+                  {adminAlertMsg && <div className="alert alert-error" style={{ marginBottom: '16px', padding: '10px 14px', borderRadius: '10px', fontSize: '0.85rem' }}>{adminAlertMsg}</div>}
                   
                   <div className="form-group" style={{ marginBottom: '16px' }}>
                     <label>Super Admin Username</label>
@@ -2037,13 +2044,16 @@ export default function AdminPanel({ mode = 'owner' }) {
                 </>
               ) : (
                 <>
-                  <h2 style={{ textAlign: 'center', marginBottom: '8px' }}>🔐 Cafe Owner Access</h2>
+                  <h2 style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginBottom: '8px' }}>
+                    <IconLock size={20} />
+                    <span>Cafe Owner Access</span>
+                  </h2>
                   <p style={{ textAlign: 'center', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '24px', lineHeight: '1.4' }}>
                     {isCafeLocked && selectedCafe
                       ? `Enter the admin password for ${selectedCafe.name} to manage catalog and orders.`
                       : 'Enter your Admin Username and Password to manage catalog and orders.'}
                   </p>
-                  {adminAlertMsg && <div className="alert alert-error" style={{ marginBottom: '16px', background: 'rgba(239, 68, 68, 0.1)', color: '#ef4444', padding: '10px 14px', borderRadius: '10px', fontSize: '0.85rem' }}>{adminAlertMsg}</div>}
+                  {adminAlertMsg && <div className="alert alert-error" style={{ marginBottom: '16px', padding: '10px 14px', borderRadius: '10px', fontSize: '0.85rem' }}>{adminAlertMsg}</div>}
                   
                   {isCafeLocked && selectedCafe ? (
                     <div className="form-group" style={{ marginBottom: '16px' }}>
@@ -2144,9 +2154,9 @@ export default function AdminPanel({ mode = 'owner' }) {
                 type="button" 
                 className="btn-primary" 
                 onClick={handleAdminLogin}
-                style={{ width: '100%', marginBottom: '16px' }}
+                style={{ width: '100%', marginBottom: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
               >
-                {mode === 'superadmin' ? '🛡️ Enter Super Admin Console' : 'Access Panel'}
+                {mode === 'superadmin' ? <><IconShield size={17} /><span>Enter Super Admin Console</span></> : 'Access Panel'}
               </button>
 
               {/* Activate branch link — only relevant for cafe owners, not super admin */}
@@ -2165,10 +2175,13 @@ export default function AdminPanel({ mode = 'owner' }) {
                       cursor: 'pointer',
                       fontSize: '0.88rem',
                       fontWeight: 600,
-                      textDecoration: 'underline'
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px'
                     }}
                   >
-                    Activate Cafe Branch with Key
+                    <IconKey size={15} />
+                    <span>Activate Cafe Branch with Key</span>
                   </button>
                 </div>
               )}
@@ -2176,132 +2189,6 @@ export default function AdminPanel({ mode = 'owner' }) {
           )}
           </div>
         </div>
-
-        {/* Real-UI Multi-Device Showcase: Desktop Admin Panel + Tablet Waiter Dashboard + Mobile Menu */}
-        <section className="device-showcase-section" aria-label="Live workspace preview across devices">
-          <div className="device-showcase-header">
-            <span className="auth-eyebrow">Unified Across Every Screen</span>
-            <h2>One live system for your desk, floor tablet, and guest phones</h2>
-          </div>
-
-          <div className="device-showcase-stage">
-            {/* Desktop Mockup — Admin Panel */}
-            <div className="device-frame device-desktop">
-              <div className="device-topbar">
-                <div className="device-dots">
-                  <span /><span /><span />
-                </div>
-                <span className="device-url">Admin Panel · Desktop POS</span>
-                <span className="device-live-badge">Live</span>
-              </div>
-              <div className="mock-admin-layout">
-                <aside className="mock-sidebar">
-                  <div className="mock-nav-item active">Dashboard</div>
-                  <div className="mock-nav-item">Menu Items</div>
-                  <div className="mock-nav-item">Live Orders</div>
-                  <div className="mock-nav-item">QR Stickers</div>
-                  <div className="mock-nav-item">Analytics</div>
-                </aside>
-                <div className="mock-admin-main">
-                  <div className="mock-kpi-row">
-                    <div className="mock-kpi">
-                      <span>Today Revenue</span>
-                      <strong>₹24,680</strong>
-                    </div>
-                    <div className="mock-kpi">
-                      <span>Active Tickets</span>
-                      <strong>14</strong>
-                    </div>
-                    <div className="mock-kpi accent">
-                      <span>Occupied Tables</span>
-                      <strong>8 / 10</strong>
-                    </div>
-                  </div>
-                  <div className="mock-ticket-list">
-                    <div className="mock-ticket-row">
-                      <span><strong>Table 4</strong> · 2x Cappuccino, 1x Margherita</span>
-                      <span className="mock-pill preparing">Preparing</span>
-                    </div>
-                    <div className="mock-ticket-row">
-                      <span><strong>Table 7</strong> · 3x Cold Coffee, 2x Crispy Fries</span>
-                      <span className="mock-pill ready">Bill Ready</span>
-                    </div>
-                    <div className="mock-ticket-row">
-                      <span><strong>Table 2</strong> · 1x Paneer Tikka, 2x Garlic Bread</span>
-                      <span className="mock-pill served">Served</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Tablet Mockup — Waiter Dashboard */}
-            <div className="device-frame device-tablet">
-              <div className="device-topbar">
-                <span className="device-url">Waiter Dashboard · Floor Tablet</span>
-                <span className="device-live-badge">Synced</span>
-              </div>
-              <div className="mock-waiter-body">
-                <div className="mock-waiter-card">
-                  <div className="mock-waiter-top">
-                    <strong>Table 4</strong>
-                    <span className="mock-pill preparing">Round #2</span>
-                  </div>
-                  <p>2x Cappuccino · 1x Margherita Pizza</p>
-                  <div className="mock-waiter-actions">
-                    <span className="mock-price">₹560</span>
-                    <span className="mock-cta-mini">Mark Served</span>
-                  </div>
-                </div>
-                <div className="mock-waiter-card">
-                  <div className="mock-waiter-top">
-                    <strong>Table 7 + 8</strong>
-                    <span className="mock-pill ready">Merged</span>
-                  </div>
-                  <p>Combined Tab · Bill Requested</p>
-                  <div className="mock-waiter-actions">
-                    <span className="mock-price">₹1,420</span>
-                    <span className="mock-cta-mini secondary">Print 4&quot; Bill</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Mobile Mockup — Customer QR Menu */}
-            <div className="device-frame device-mobile">
-              <div className="device-notch" />
-              <div className="mock-mobile-body">
-                <div className="mock-mobile-head">
-                  <strong>SS Cafe</strong>
-                  <span className="mock-pill ready">Table 1</span>
-                </div>
-                <div className="mock-mobile-cats">
-                  <span className="active">Coffee</span>
-                  <span>Pizza</span>
-                  <span>Snacks</span>
-                </div>
-                <div className="mock-mobile-item">
-                  <div>
-                    <strong>Cappuccino</strong>
-                    <span>₹140</span>
-                  </div>
-                  <span className="mock-add-btn">+ Add</span>
-                </div>
-                <div className="mock-mobile-item">
-                  <div>
-                    <strong>Cold Coffee</strong>
-                    <span>₹160</span>
-                  </div>
-                  <span className="mock-add-btn">+ Add</span>
-                </div>
-                <div className="mock-mobile-cart">
-                  <span>2 items · ₹300</span>
-                  <strong>Order →</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
       </div>
     );
   }
@@ -2527,13 +2414,15 @@ export default function AdminPanel({ mode = 'owner' }) {
                 className={`tab-btn ${activeTab === 'saas_overview' ? 'active' : ''}`}
                 onClick={() => setActiveTab('saas_overview')}
               >
-                🛡️ SaaS Overview
+                <IconShield size={16} />
+                <span>SaaS Overview</span>
               </button>
               <button 
                 className={`tab-btn ${activeTab === 'cafes' ? 'active' : ''}`}
                 onClick={() => setActiveTab('cafes')}
               >
-                🏠 Cafes Registry
+                <IconStore size={16} />
+                <span>Cafes Registry</span>
               </button>
             </>
           ) : (
@@ -2542,49 +2431,57 @@ export default function AdminPanel({ mode = 'owner' }) {
                   className={`tab-btn ${activeTab === 'cafes' ? 'active' : ''}`}
                   onClick={() => setActiveTab('cafes')}
                 >
-                  {isSuperAdminSession ? '🏠 Cafe Settings' : '🏠 Cafe Branch'}
+                  <IconStore size={16} />
+                  <span>{isSuperAdminSession ? 'Cafe Settings' : 'Cafe Branch'}</span>
                 </button>
               <button 
                 className={`tab-btn ${activeTab === 'staff' ? 'active' : ''}`}
                 onClick={() => setActiveTab('staff')}
               >
-                👥 Staff & PINs
+                <IconUsers size={16} />
+                <span>Staff &amp; PINs</span>
               </button>
               <button 
                 className={`tab-btn ${activeTab === 'menu' ? 'active' : ''}`}
                 onClick={() => setActiveTab('menu')}
               >
-                🍔 Menu Manager
+                <IconUtensils size={16} />
+                <span>Menu Manager</span>
               </button>
               <button 
                 className={`tab-btn ${activeTab === 'qr_stickers' ? 'active' : ''}`}
                 onClick={() => setActiveTab('qr_stickers')}
               >
-                🖨️ QR & Stickers
+                <IconPrinter size={16} />
+                <span>QR &amp; Stickers</span>
               </button>
               <button
                 className={`tab-btn ${activeTab === 'orders' ? 'active' : ''}`}
                 onClick={() => setActiveTab('orders')}
               >
-                📋 Order Simulator
+                <IconClipboard size={16} />
+                <span>Order Simulator</span>
               </button>
               <button
                 className={`tab-btn ${activeTab === 'sales' ? 'active' : ''}`}
                 onClick={() => setActiveTab('sales')}
               >
-                📊 Sales Report
+                <IconBarChart size={16} />
+                <span>Sales Report</span>
               </button>
               <button
                 className={`tab-btn ${activeTab === 'analytics' ? 'active' : ''}`}
                 onClick={() => setActiveTab('analytics')}
               >
-                📈 Analytics
+                <IconTrending size={16} />
+                <span>Analytics</span>
               </button>
               <button
                 className={`tab-btn ${activeTab === 'raw_inventory' ? 'active' : ''}`}
                 onClick={() => setActiveTab('raw_inventory')}
               >
-                📦 Raw Inventory
+                <IconBox size={16} />
+                <span>Raw Inventory</span>
               </button>
             </>
           )}

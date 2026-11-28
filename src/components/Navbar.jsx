@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useSupabase } from '../context/SupabaseContext';
 import { useTheme } from '../context/ThemeContext';
+import { IconQr, IconKey, IconUtensils, IconPhone, IconSun, IconMoon } from './Icons';
 
 export default function Navbar() {
   const { pathname } = useLocation();
@@ -51,12 +52,7 @@ export default function Navbar() {
       <div className="nav-inner">
         <div className="nav-logo">
           <span className="nav-brand-mark" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="3" width="7" height="7" rx="1.5" />
-              <rect x="14" y="3" width="7" height="7" rx="1.5" />
-              <rect x="3" y="14" width="7" height="7" rx="1.5" />
-              <path d="M14 14h3v3h-3zM20 14v7M14 20h3" />
-            </svg>
+            <IconQr size={20} />
           </span>
           <div className="nav-brand-text">
             <strong>TableFlow QR</strong>
@@ -87,19 +83,22 @@ export default function Navbar() {
               to="/admin" 
               className={({ isActive }) => `nav-link-item ${isActive ? 'active' : ''}`}
             >
-              🔑 Admin
+              <IconKey size={16} />
+              <span>Admin</span>
             </NavLink>
             <NavLink 
               to="/waiter" 
               className={({ isActive }) => `nav-link-item ${isActive ? 'active' : ''}`}
             >
-              👨‍🍳 Waiter
+              <IconUtensils size={16} />
+              <span>Waiter</span>
             </NavLink>
             <NavLink 
               to={`/table/4?cafe=${sessionCafeId || firstCafeId}`} 
               className={({ isActive }) => `nav-link-item ${isActive ? 'active' : ''}`}
             >
-              📱 Customer
+              <IconPhone size={16} />
+              <span>Customer</span>
             </NavLink>
           </div>
 
@@ -110,7 +109,7 @@ export default function Navbar() {
             aria-label="Toggle light/dark theme"
             title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
-            <span className="toggle-icon">{isDark ? '🌙' : '☀️'}</span>
+            <span className="toggle-icon">{isDark ? <IconMoon size={16} /> : <IconSun size={16} />}</span>
             <span className="toggle-label">{isDark ? 'Dark' : 'Light'}</span>
           </button>
         </div>
